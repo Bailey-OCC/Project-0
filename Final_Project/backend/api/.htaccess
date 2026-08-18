@@ -1,0 +1,9 @@
+RewriteEngine On
+
+RewriteBase /Final_Project/backend/api/
+
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+RewriteRule ^stores/?$ stores.php [L]
+RewriteRule ^stores/([0-9]+)/?$ stores.php?id=$1 [L]
