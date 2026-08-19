@@ -1,42 +1,55 @@
 <?php
 
+//Loads database class so file can connect to MySQL
 require_once __DIR__ . '/../lib/database.php';
 
 header("Content-Type: application/json");
 
+//Connect to MySQL
 $pdo = Database::connect();
 
+//Determines if the request is GET, POST, or DELETE
 $method = $_SERVER['REQUEST_METHOD'];
 
+//Happens if determined method was GET
 if ($method === 'GET') {
 
+    //SQL asking for the stores
     $stmt = $pdo->query(
         "SELECT id, name, created_at
          FROM stores
-         ORDER BY name"
+         ORDER BY name" //Displayed stores are sorted by name rather than id
     );
 
+    //Converts database result into php array
     $stores = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
+    //Further converts said array into a json so it can be used by React and Postman
     echo json_encode($stores);
 }
 
+//Happens if instead determined method is POST
 elseif ($method === 'POST') {
 
+    //Reads the JSON and converts it into php so it can be used to create a new store in the database
     $data = json_decode(file_get_contents("php://input"), true);
 
+    //Removes the unneccessary space from the beginning and end of the name
+    //Checks if the name has anything left with that space removed
     if (!isset($data['name']) || trim($data['name']) === '') {
         http_response_code(400);
 
         echo json_encode([
-            "error" => "Store name is required"
+            "error" => "Store name is required" //If the submitted name was nothing but blank space, it is rejected
         ]);
 
         exit;
     }
 
+    //Removes the unneccessary space from the beginning and end of the name
     $name = trim($data['name']);
 
+    //Attmepts to insert the new store into the database
     try {
         $stmt = $pdo->prepare(
             "INSERT INTO stores (name)
@@ -54,6 +67,7 @@ elseif ($method === 'POST') {
             "name" => $name
         ]);
 
+        //If the store name already exists, adding it to the database will fail. This database only allows one of each store to exist within it
     } catch (PDOException $e) {
 
         http_response_code(400);
@@ -64,10 +78,13 @@ elseif ($method === 'POST') {
     }
 }
 
+//Happens if instead the determined method is DELETE
 elseif ($method === 'DELETE') {
 
+    //Finds the ID of the store to be deleted
     $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
 
+    //If there is no store with that ID it fails
     if (!$id) {
         http_response_code(400);
 
@@ -103,6 +120,7 @@ elseif ($method === 'DELETE') {
     ]);
 }
 
+//If determined method did not match any of the possible options, this happens, displaying and error message
 else {
 
     http_response_code(405);

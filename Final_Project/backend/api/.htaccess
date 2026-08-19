@@ -5,5 +5,13 @@ RewriteBase /Final_Project/backend/api/
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 
+#Store endpoints
 RewriteRule ^stores/?$ stores.php [L]
 RewriteRule ^stores/([0-9]+)/?$ stores.php?id=$1 [L]
+
+#Store Item Endpoints
+RewriteRule ^stores/([0-9]+)/items/?$ store_items.php?store_id=$1 [L]
+
+# Item Endpoints
+RewriteRule ^items/?$ items.php [L]
+RewriteRule ^items/([0-9]+)/?$ items.php?id=$1 [L]
