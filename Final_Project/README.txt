@@ -7,4 +7,10 @@ For the next commit, I will focus on finishing the backend (working on items.php
 
 # Commit 3
 Finished almost everything in the backend php files, as well as expanded htaccess to encompess the newly added methods in items.php and store_items.php
-Tested with Postman to ensure everything was working properly before commit. Ready to begin on the frontend for the next commit.
+Tested with Postman to ensure everything was working properly before commit. Ready to begin on the frontend for the next commit
+
+# Commit 4
+Deleted unnecessary index.php file from backend; with that, backend should be complete and need no further changes unless something else comes up.
+Connected React frontend to store API. Started on the frontend with App.jsx and StoreList.jsx and ItemList.jsx.
+React can create, delete, and select stores through StoreList now, and can also retrieve the store's items.
+There is still some work left on the Frontend left to do, as well as some CSS styling left to work on before the final commit. 
