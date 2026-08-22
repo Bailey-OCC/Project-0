@@ -1,9 +1,8 @@
 import { useEffect, useState } from 'react';
 
-function StoreList() {
+function StoreList({ setSelectedStore }) {
     const [stores, setStores] = useState([]);
     const [newStore, setNewStore] = useState('');
-    const [selectedStore, setSelectedStore] = useState(null);
 
     useEffect(() => {
         loadStores();
@@ -64,31 +63,37 @@ function StoreList() {
     }
 
     return (
-        <div>
-            <h2>Stores</h2>
+        <div className='card shadow-sm'>
+            <div className='card-header'>
+            <h2 className='h4 mb-0'>Stores</h2>
+            </div>
 
-            <form onSubmit={addStore}>
-                <input type="text" value={newStore} onChange={(event) => setNewStore(event.target.value)} placeholder="Store name"/>
+        <div className='card-body'>
+            <form onSubmit={addStore} className='mb-3'>
+                <div className='input-group'>
+                <input type="text" className='form-control' value={newStore} onChange={(event) => setNewStore(event.target.value)} placeholder="Store name"/>
 
-                <button type="submit">
+                <button type="submit" className='btn btn-primary'>
                     Add Store
                 </button>
+                </div>
             </form>
 
 
-            <ul>
-                {stores.map(store => (<li key={store.id}>
-        <button onClick={() => setSelectedStore(store)}>
+            <ul className="list-group">
+                {stores.map(store => (<li key={store.id} className='list-group-item d-flex justify-content-between align-items-center'>
+        <button onClick={() => setSelectedStore(store)} className='btn btn-link text-decoration-none'>
             {store.name}
         </button>
 
-        <button onClick={() => deleteStore(store.id)}>
+        <button onClick={() => deleteStore(store.id)} className='btn btn-outline-danger btn-sm'>
             Delete
         </button>
                     </li>
                 ))}
             </ul>
         </div>
+    </div>
     );
 }
 

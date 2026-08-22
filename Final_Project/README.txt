@@ -14,3 +14,8 @@ Deleted unnecessary index.php file from backend; with that, backend should be co
 Connected React frontend to store API. Started on the frontend with App.jsx and StoreList.jsx and ItemList.jsx.
 React can create, delete, and select stores through StoreList now, and can also retrieve the store's items.
 There is still some work left on the Frontend left to do, as well as some CSS styling left to work on before the final commit. 
+
+# Commit 5
+Finished the frontend portion of the project, including renaming ItemList.jsx, to ShoppingList.jsx, as well as other changes.
+Implement the bootstrap style and applied appropriate css classes to make the React webpage look nice.
+Finished Project!
